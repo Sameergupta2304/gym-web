@@ -47,7 +47,9 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractUser):
-    username = None
+    # Email is the primary login field, but an optional username lets staff
+    # sign in with a short handle (e.g. the development "admin" account).
+    username = models.CharField(max_length=60, unique=True, null=True, blank=True)
     email = models.EmailField(unique=True)
     phone = models.CharField(max_length=20, blank=True, db_index=True)
     role = models.CharField(max_length=20, choices=Role.choices, default=Role.MEMBER)

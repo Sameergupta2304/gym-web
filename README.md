@@ -91,7 +91,9 @@ Copy-Item backend\.env.example backend\.env
 
 cd backend
 python manage.py migrate
-python manage.py createsuperuser   # enter email + password
+python manage.py seed_demo_data --demo   # local admin + demo content (see DEVELOPMENT.md)
+# or create your own admin:
+# python manage.py createsuperuser
 cd ..
 
 # In a second terminal
@@ -112,13 +114,13 @@ Both servers must be running: Vite proxies `/api` and `/media` to `127.0.0.1:800
 
 ### First run checklist
 
-1. Sign in at `/login` with the superuser account.
+1. Sign in at `/login` with the seeded development admin (`admin` / `GrowUp@2026!`) or your own superuser. These credentials are for local development only - see DEVELOPMENT.md.
 2. Open **Admin → Gym settings** and fill in the address, phone, WhatsApp number, email and opening hours. These are never hardcoded.
-3. Create **membership plans**, **trainers**, **facilities** and **gallery images**.
+3. Create **membership plans**, **trainers**, **facilities** and **gallery images** (already populated when you ran `--demo`).
 4. Register at `/register` to test the member approval flow, then approve the account in **Admin → Members**.
 5. Assign a membership in the same screen and try check-in from the reception console.
 
-No business details, prices, certifications or testimonials are seeded - the administrator supplies all real content. Testimonials only appear publicly after an admin marks them active.
+No business details, prices, certifications or testimonials are seeded - the administrator supplies all real content. Demonstration records created by `--demo` are clearly labelled `[DEMO]`. Testimonials only appear publicly after an admin marks them active.
 
 ---
 
@@ -155,6 +157,8 @@ Payment flow: member picks a plan → order created server-side → Razorpay che
 ## Documentation
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) - system design, apps, data model, lifecycles.
+- [DEVELOPMENT.md](DEVELOPMENT.md) - local admin account, demo data, verification workflow.
+- [IMAGE_CREDITS.md](IMAGE_CREDITS.md) - sources and licences for bundled photography.
 - [DEPLOYMENT.md](DEPLOYMENT.md) - Vercel + Render + PostgreSQL production setup.
 - [API_DOCUMENTATION.md](API_DOCUMENTATION.md) - endpoint reference and conventions.
 - [SECURITY.md](SECURITY.md) - controls, threat notes, production checklist.

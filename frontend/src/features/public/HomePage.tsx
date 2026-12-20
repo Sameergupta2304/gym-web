@@ -6,12 +6,14 @@ import {
 import { Link } from "react-router-dom";
 
 import { api } from "@/lib/api";
+import { IMAGES } from "@/lib/images";
 import type { Facility, GymSettings, MembershipPlan, Trainer } from "@/lib/types";
 import { formatCurrency } from "@/lib/utils";
 import { useSiteSettings } from "@/lib/useSiteSettings";
 import { buttonStyles } from "@/components/ui/button";
 import { Badge } from "@/components/ui/feedback";
 import { SectionHeading } from "@/components/ui/data";
+import { Img } from "@/components/ui/image";
 import { CtaBand, Marquee, Reveal } from "@/components/marketing";
 
 interface PublicTestimonial {
@@ -29,43 +31,94 @@ const trainingCategories = [
   { title: "Coaching", description: "Plan-driven guidance from the people on the floor.", icon: Users },
 ];
 
-function HeroGraphic() {
-  return (
-    <div className="relative hidden min-h-[420px] lg:block" aria-hidden>
-      <div className="absolute inset-0 rounded-3xl border border-line bg-ink-800/60" />
-      <div className="dot-grid absolute inset-0 rounded-3xl opacity-50" />
-      <div className="absolute left-8 top-8 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-muted">
-        <span className="size-2 rounded-full bg-lime-400" /> The floor
-      </div>
-      <div className="absolute inset-x-8 top-24 overflow-hidden rounded-2xl border border-line bg-ink-900 p-6">
-        <p className="font-display text-[clamp(3rem,6vw,5.5rem)] font-extrabold uppercase leading-[0.85] tracking-tighter text-bone">
-          Train.
-          <br />
-          <span className="text-lime-400">Recover.</span>
-          <br />
-          Repeat.
+const steps = [
+  { step: "01", title: "Assess", text: "Understand where you are and what you want." },
+  { step: "02", title: "Plan", text: "Get structured training and nutrition direction." },
+  { step: "03", title: "Work", text: "Show up, execute, adjust. Repeat." },
+  { step: "04", title: "Progress", text: "Track attendance, plans and results over time." },
+];
+
+function HeroVisual({ plan, trainerCount }: { plan?: MembershipPlan; trainerCount: number }) {
+  const infoCards = (
+    <>
+      <Link
+        to="/membership"
+        className="group flex flex-col justify-between rounded-2xl border border-line bg-ink-800 p-4 transition-colors hover:border-lime-400/40"
+      >
+        <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
+          Membership <ArrowUpRight className="size-3.5 text-lime-400" />
+        </div>
+        <p className="mt-4 font-display text-lg font-extrabold leading-tight text-bone">
+          {plan ? plan.name : "Plans & pricing"}
         </p>
-        <div className="mt-6 h-px w-full lline" />
-        <div className="mt-5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
-          <span>Discipline</span>
-          <span>Consistency</span>
-          <span>Progress</span>
+        <p className="mt-1 text-xs text-lime-300">
+          {plan ? `${formatCurrency(plan.price)} · ${plan.display_duration}` : "Explore options"}
+        </p>
+      </Link>
+      <Link
+        to="/trainers"
+        className="group flex flex-col justify-between rounded-2xl border border-line bg-ink-800 p-4 transition-colors hover:border-lime-400/40"
+      >
+        <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
+          Coaching <ArrowUpRight className="size-3.5 text-lime-400" />
+        </div>
+        <p className="mt-4 font-display text-lg font-extrabold leading-tight text-bone">
+          {trainerCount > 0 ? `${trainerCount} coach${trainerCount === 1 ? "" : "es"}` : "Trainer-led"}
+        </p>
+        <p className="mt-1 text-xs text-muted">Plans built around you</p>
+      </Link>
+    </>
+  );
+
+  return (
+    <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+      <div className="relative overflow-hidden rounded-[2rem] border border-line bg-ink-800 shadow-soft">
+        <div className="aspect-[4/5] w-full">
+          <Img
+            src={IMAGES.hero}
+            alt="Athlete pressing a barbell overhead in a dark gym"
+            loading="eager"
+            className="h-full w-full object-cover object-center"
+          />
+        </div>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/15 to-transparent" aria-hidden />
+        <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/10 bg-ink-950/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-bone backdrop-blur">
+          <span className="size-1.5 rounded-full bg-lime-400" /> The floor
+        </div>
+        <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
+          <p className="font-display text-2xl font-extrabold uppercase leading-none text-bone">
+            Show up.
+            <br />
+            Earn it.
+          </p>
+          <span className="rounded-full bg-lime-400 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-ink-900">
+            Discipline
+          </span>
         </div>
       </div>
-      <div className="absolute bottom-8 left-8 right-8 grid grid-cols-2 gap-3">
-        <div className="rounded-2xl border border-lime-400/30 bg-lime-400 p-5 text-ink-900">
-          <Sparkles className="size-5" />
-          <p className="mt-6 font-display text-lg font-extrabold uppercase leading-tight">
-            Built for the work
-          </p>
-        </div>
-        <div className="rounded-2xl border border-line bg-ink-900 p-5">
-          <p className="font-display text-3xl font-extrabold text-bone">01</p>
-          <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
-            Show up. Every day.
-          </p>
-        </div>
-      </div>
+
+      {/* Floating cards on large screens only */}
+      <Link
+        to="/membership"
+        className="absolute -left-8 top-12 hidden w-44 rounded-2xl border border-line bg-ink-800/95 p-4 shadow-soft backdrop-blur lg:block"
+      >
+        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Membership</p>
+        <p className="mt-2 font-display text-lg font-extrabold text-bone">{plan ? plan.name : "Plans"}</p>
+        <p className="mt-0.5 text-xs text-lime-300">
+          {plan ? formatCurrency(plan.price) : "View options"}
+        </p>
+      </Link>
+      <Link
+        to="/trainers"
+        className="absolute -right-6 bottom-20 hidden w-44 rounded-2xl border border-lime-400/30 bg-lime-400 p-4 text-ink-900 shadow-soft lg:block"
+      >
+        <Sparkles className="size-5" />
+        <p className="mt-6 font-display text-lg font-extrabold uppercase leading-tight">Built for the work</p>
+        <p className="mt-1 text-[11px] font-semibold">Consistency over intensity</p>
+      </Link>
+
+      {/* On mobile the same information flows below the image, never overlapping */}
+      <div className="mt-3 grid grid-cols-2 gap-3 lg:hidden">{infoCards}</div>
     </div>
   );
 }
@@ -126,38 +179,39 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_80%_0%,rgba(198,243,107,0.08),transparent_60%)]" aria-hidden />
-        <div className="container-page relative grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-20">
+        <div className="grain-overlay absolute inset-0" aria-hidden />
+        <div className="container-page relative grid gap-10 py-10 sm:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-16">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Badge tone="lime" className="mb-6">Premium gym & fitness club</Badge>
-            <h1 className="display-title text-[clamp(2.6rem,9vw,5.8rem)]">
-              Grow stronger.
+            <Badge tone="lime" className="mb-5 sm:mb-6">Premium gym & fitness club</Badge>
+            <h1 className="display-title text-[clamp(3rem,13vw,6.4rem)]">
+              Grow
               <br />
-              <span className="text-lime-400">Every single day.</span>
+              <span className="text-lime-400">Stronger.</span>
+              <br />
+              Every day.
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              {gym.tagline && gym.tagline !== "GROW STRONGER. EVERY SINGLE DAY."
-                ? gym.tagline
-                : "A training floor built around discipline, smart programming and people who show up. Strength, conditioning and coaching under one roof."}
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
+              Build strength. Develop discipline. Become your strongest self.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/book-trial" className={buttonStyles("primary", "lg")}>
-                Book a trial <ArrowRight className="size-4" />
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link to="/membership" className={buttonStyles("primary", "lg")}>
+                Explore memberships <ArrowRight className="size-4" />
               </Link>
-              <Link to="/membership" className={buttonStyles("secondary", "lg")}>
-                Explore membership
+              <Link to="/book-trial" className={buttonStyles("secondary", "lg")}>
+                Book a free trial
               </Link>
             </div>
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
               <span className="flex items-center gap-2"><Dumbbell className="size-4 text-lime-400" /> Strength</span>
               <span className="flex items-center gap-2"><Timer className="size-4 text-lime-400" /> Conditioning</span>
               <span className="flex items-center gap-2"><HeartPulse className="size-4 text-lime-400" /> Recovery</span>
             </div>
           </motion.div>
-          <HeroGraphic />
+          <HeroVisual plan={plans[0]} trainerCount={trainers.length} />
         </div>
       </section>
 
@@ -190,29 +244,25 @@ export default function HomePage() {
             </Link>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="relative overflow-hidden rounded-3xl border border-line bg-ink-800 p-6 sm:p-8">
-              <div className="dot-grid absolute inset-0 opacity-40" aria-hidden />
-              <div className="relative space-y-6">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted">The GROW UP way</span>
-                  <span className="grid size-10 place-items-center rounded-full bg-lime-400 text-ink-900"><Dumbbell className="size-5" /></span>
-                </div>
-                <div className="space-y-3">
-                  {[
-                    ["01", "Assess", "Understand where you are and what you want."],
-                    ["02", "Plan", "Get structured training and nutrition direction."],
-                    ["03", "Work", "Show up, execute, adjust. Repeat."],
-                    ["04", "Progress", "Track attendance, plans and results over time."],
-                  ].map(([step, title, text]) => (
-                    <div key={step} className="flex gap-4 rounded-2xl border border-line bg-ink-900/80 p-4">
-                      <span className="font-display text-sm font-extrabold text-lime-400">{step}</span>
-                      <div>
-                        <p className="font-display text-sm font-bold uppercase tracking-wide text-bone">{title}</p>
-                        <p className="mt-1 text-xs leading-relaxed text-muted">{text}</p>
-                      </div>
+            <div>
+              <div className="overflow-hidden rounded-3xl border border-line">
+                <Img
+                  src={IMAGES.about}
+                  alt="Modern gym interior with strength equipment and large windows"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {steps.map((item) => (
+                  <div key={item.step} className="rounded-2xl border border-line bg-ink-800 p-4">
+                    <div className="flex items-center justify-between">
+                      <span className="font-display text-xs font-extrabold text-lime-400">{item.step}</span>
+                      <Dumbbell className="size-3.5 text-muted" />
                     </div>
-                  ))}
-                </div>
+                    <p className="mt-2 font-display text-sm font-bold uppercase tracking-wide text-bone">{item.title}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-muted">{item.text}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </Reveal>
@@ -233,18 +283,13 @@ export default function HomePage() {
               {facilities.slice(0, 6).map((facility, index) => (
                 <Reveal key={facility.id} delay={index * 0.05}>
                   <div className="group h-full overflow-hidden rounded-2xl border border-line bg-ink-800">
-                    {facility.image_url ? (
-                      <img
-                        src={facility.image_url}
-                        alt={facility.name}
-                        loading="lazy"
-                        className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    <div className="aspect-[4/3] w-full overflow-hidden border-b border-line">
+                      <Img
+                        src={facility.image_url || IMAGES.facilities.weights}
+                        alt={`${facility.name} at GROW UP`}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
-                    ) : (
-                      <div className="dot-grid flex h-48 items-center justify-center border-b border-line">
-                        <Dumbbell className="size-8 text-lime-400/70" />
-                      </div>
-                    )}
+                    </div>
                     <div className="p-5">
                       <h3 className="font-display text-lg font-bold text-bone">{facility.name}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-muted">{facility.description}</p>
@@ -312,15 +357,15 @@ export default function HomePage() {
             action={<Link to="/trainers" className={buttonStyles("secondary", "md")}>Meet the team</Link>}
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {trainers.slice(0, 4).map((trainer) => (
+            {trainers.slice(0, 4).map((trainer, index) => (
               <div key={trainer.id} className="overflow-hidden rounded-2xl border border-line bg-ink-800">
-                {trainer.photo_url ? (
-                  <img src={trainer.photo_url} alt={trainer.full_name} loading="lazy" className="aspect-[4/5] w-full object-cover" />
-                ) : (
-                  <div className="dot-grid flex aspect-[4/5] items-center justify-center border-b border-line">
-                    <span className="font-display text-4xl font-extrabold text-line">{trainer.full_name.slice(0, 2).toUpperCase()}</span>
-                  </div>
-                )}
+                <div className="aspect-[4/5] w-full overflow-hidden border-b border-line">
+                  <Img
+                    src={trainer.photo_url || IMAGES.trainers[index % IMAGES.trainers.length]}
+                    alt={`${trainer.full_name}, GROW UP trainer`}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
                 <div className="p-5">
                   <h3 className="font-display font-bold text-bone">{trainer.full_name}</h3>
                   <p className="mt-1 line-clamp-2 text-xs text-muted">{trainer.specialties?.join(" • ")}</p>
@@ -380,7 +425,11 @@ export default function HomePage() {
         </section>
       )}
 
-      <CtaBand />
+      <CtaBand
+        image={IMAGES.membership}
+        title="Your first session is on us."
+        description="Book a free trial, meet the team and see the floor for yourself."
+      />
     </div>
   );
 }

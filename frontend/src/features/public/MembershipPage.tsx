@@ -3,11 +3,13 @@ import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { api } from "@/lib/api";
+import { IMAGES } from "@/lib/images";
 import type { MembershipPlan } from "@/lib/types";
 import { formatCurrency } from "@/lib/utils";
 import { CtaBand, PageHero, Reveal } from "@/components/marketing";
 import { buttonStyles } from "@/components/ui/button";
 import { Badge, EmptyState, LoadingBlock } from "@/components/ui/feedback";
+import { Img } from "@/components/ui/image";
 
 const faqs = [
   {
@@ -41,7 +43,25 @@ export default function MembershipPage() {
         title={<>Choose how you <span className="text-lime-400">commit.</span></>}
         description="Flexible durations, transparent pricing and a plan for every level of commitment. Prices shown are live from the gym."
       />
-      <section className="container-page py-14 sm:py-20">
+      <section className="container-page pt-12 sm:pt-16">
+        <div className="relative overflow-hidden rounded-3xl border border-line">
+          <Img
+            src={IMAGES.membership}
+            alt="Athlete loading a barbell on the gym floor"
+            className="h-56 w-full object-cover sm:h-72"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/70 to-transparent" aria-hidden />
+          <div className="absolute inset-y-0 left-0 flex max-w-md flex-col justify-center p-6 sm:p-10">
+            <p className="eyebrow">Commit</p>
+            <p className="mt-2 font-display text-2xl font-extrabold uppercase leading-tight text-bone sm:text-4xl">
+              Show up.
+              <br />
+              Get stronger.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="container-page pb-14 pt-10 sm:pb-20 sm:pt-12">
         {isLoading ? (
           <LoadingBlock label="Loading plans" />
         ) : plans.length === 0 ? (

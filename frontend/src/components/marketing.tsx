@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 import { buttonStyles } from "@/components/ui/button";
+import { Img } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
 
 export function Reveal({
@@ -65,14 +66,27 @@ export function PageHero({
 export function CtaBand({
   title = "Your first session is on us.",
   description = "Book a trial visit, meet the team and see the floor for yourself.",
+  image,
 }: {
   title?: string;
   description?: string;
+  image?: string;
 }) {
   return (
     <section className="container-page py-16 sm:py-20">
       <div className="relative overflow-hidden rounded-3xl border border-lime-400/25 bg-ink-800 px-6 py-12 sm:px-12 sm:py-16">
-        <div className="dot-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden />
+        {image && (
+          <>
+            <Img
+              src={image}
+              alt=""
+              aria-hidden
+              className="absolute inset-0 h-full w-full object-cover opacity-30"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/40" aria-hidden />
+          </>
+        )}
+        {!image && <div className="dot-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden />}
         <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div className="max-w-xl">
             <p className="eyebrow mb-3">Start today</p>

@@ -66,6 +66,7 @@ DRF throttling is enabled globally: `60/min` anonymous, `1200/hour` authenticate
 
 ## Production checklist
 
+- [ ] Never deploy the development `admin` / `GrowUp@2026!` credentials. Delete or rotate that account on any shared or production database.
 - [ ] `DJANGO_DEBUG=False`, a long random `DJANGO_SECRET_KEY`, correct `ALLOWED_HOSTS`.
 - [ ] HTTPS only, HSTS enabled, frontend and API on trusted domains.
 - [ ] PostgreSQL with automated backups and restricted credentials.

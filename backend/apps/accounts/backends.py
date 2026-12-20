@@ -13,7 +13,9 @@ class EmailOrPhoneBackend(ModelBackend):
             return None
         try:
             user = User.objects.get(
-                Q(email__iexact=identifier.strip()) | Q(phone=identifier.strip())
+                Q(email__iexact=identifier.strip())
+                | Q(phone=identifier.strip())
+                | Q(username__iexact=identifier.strip())
             )
         except (User.DoesNotExist, User.MultipleObjectsReturned):
             # Run the hasher once to keep timing consistent.

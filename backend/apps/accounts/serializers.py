@@ -18,7 +18,7 @@ class UserSummarySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ["id", "email", "phone", "first_name", "last_name", "full_name", "role", "status"]
+        fields = ["id", "email", "phone", "username", "first_name", "last_name", "full_name", "role", "status"]
         read_only_fields = ["id", "email", "role", "status"]
 
 
@@ -114,7 +114,7 @@ class RegisterSerializer(serializers.Serializer):
 
 
 class LoginSerializer(serializers.Serializer):
-    identifier = serializers.CharField(help_text="Email or mobile number")
+    identifier = serializers.CharField(help_text="Email, mobile number or username")
     password = serializers.CharField(write_only=True)
 
 

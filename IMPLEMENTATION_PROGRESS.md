@@ -6,12 +6,13 @@ Last verified: December 2026 · Windows 10/11 · Python 3.14 · Node 24 · Djang
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Backend tests | `python manage.py test` | **48 passed, 0 failed** |
-| Frontend tests | `npm test` | **9 passed** (3 files) |
+| Backend tests | `python manage.py test` | **53 passed, 0 failed** |
+| Frontend tests | `npm test` | **15 passed** (4 files) |
 | TypeScript | `npx tsc -b` | **No errors** |
 | Lint | `npm run lint` | **0 errors**, 3 fast-refresh warnings |
 | Production build | `npm run build` | **Success** (route-split chunks) |
 | Servers boot | `runserver` + `npm run dev` | Health endpoint `200`, SPA `200` |
+| Responsive audit | Playwright + installed Chrome at 360/390/430/1440 px | **All audited page/width combinations passed**, no horizontal overflow (28 in the full run, plus admin dashboard at all 4 widths and admin members at 360/430) |
 
 No test result is fabricated. Warnings appear in the test log only for expected 4xx responses.
 
@@ -80,6 +81,26 @@ No test result is fabricated. Warnings appear in the test log only for expected 
 
 ### PHASE 13 - Deployment preparation ✅
 - `README.md`, `DEPLOYMENT.md`, `API_DOCUMENTATION.md`, `SECURITY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_PROGRESS.md`, env examples, `render.yaml`, `vercel.json`, `.gitignore`.
+
+---
+
+## Iteration 2 - Design refinement, photography and demo data ✅
+
+- **Hero redesign:** oversized editorial `GROW / STRONGER. / EVERY DAY.` headline, supporting copy, dual CTAs, portrait gym photography, floating membership/coaching cards on desktop and the same information as a normal grid below the image on mobile (no overlap).
+- **Imagery:** 19 optimized local JPEGs in `frontend/public/assets/images/` plus a branded SVG fallback. Sources recorded in `IMAGE_CREDITS.md`. `Img` component falls back gracefully on load errors. Lazy loading below the fold, `object-cover` in fixed aspect containers.
+- **Pages using photography:** home hero/about/CTA, about, membership banner, login, facilities, gallery, trainer cards (via seeded media).
+- **Design language:** consistent charcoal surfaces, electric lime accents, rounded panels, grain/dot textures, tighter display typography, reduced-motion respected.
+- **Username login:** optional `username` field added to the user model; the auth backend accepts email, phone or username. Admin login redirects to `/admin/dashboard` (covered by a frontend routing test).
+- **`seed_demo_data` command:** creates `admin` / `GrowUp@2026!` once (never resets the password), refuses to run when `DEBUG=False`, and with `--demo` creates idempotent demonstration records across plans, members, trainers, visitors, attendance, workouts, diet, facilities, gallery and announcements. No successful payments or gateway transactions are created.
+- **Docs:** `DEVELOPMENT.md`, `IMAGE_CREDITS.md`, updated `README.md`.
+- **Dashboard:** still fully database-backed; after seeding it showed 8 members, 4 active memberships, 1 pending approval, 1 expired membership, 4 check-ins today, 3 visitors, 1 pending payment and ₹0 revenue (no genuine payment recorded).
+
+New regression tests cover username login, the seeded admin login, the DEBUG guard, password preservation and seed idempotency.
+
+### Remaining in this iteration
+
+- Pixel-level responsive verification was performed with Playwright driving installed Chrome at 360, 390, 430 and 1440 px: homepage, login, register, membership, admin dashboard, admin members, member dashboard, reception dashboard and check-in. Every check reported `scrollWidth === viewport width` (no horizontal overflow). Screenshots were reviewed for hero card overlap and image rendering.
+- Demo member accounts intentionally have unusable passwords - only the administrator account is meant to sign in during development.
 
 ---
 

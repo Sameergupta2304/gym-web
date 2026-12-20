@@ -1,8 +1,10 @@
 import { ArrowRight, Check, Dumbbell, HeartPulse, ShieldCheck, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { IMAGES } from "@/lib/images";
 import { CtaBand, PageHero, Reveal } from "@/components/marketing";
 import { buttonStyles } from "@/components/ui/button";
+import { Img } from "@/components/ui/image";
 
 const pillars = [
   { title: "Train with intent", text: "Every session should have a purpose. We build around structure, not random effort.", icon: Dumbbell },
@@ -89,7 +91,14 @@ export default function AboutPage() {
           <div>
             <p className="eyebrow mb-4">The environment</p>
             <h2 className="display-title text-3xl sm:text-4xl">A space that respects your time.</h2>
-            <p className="mt-4 text-base leading-relaxed text-muted">
+            <div className="mt-5 overflow-hidden rounded-2xl border border-line">
+              <Img
+                src={IMAGES.training}
+                alt="Barbell being loaded on a gym floor"
+                className="aspect-[16/10] w-full object-cover"
+              />
+            </div>
+            <p className="mt-5 text-base leading-relaxed text-muted">
               The floor is laid out to train without waiting in line. Equipment is
               maintained. Music is not the whole experience. Staff are there to help,
               and members are expected to treat the space and each other well.

@@ -56,6 +56,18 @@ class AuthenticationTests(APITestCase):
             self.assertIn("access", response.data)
             self.assertIn("refresh", response.data)
 
+    def test_login_with_username(self):
+        user, _ = make_member(email="handle@example.com")
+        user.username = "memberhandle"
+        user.save(update_fields=["username"])
+        response = self.client.post(
+            "/api/v1/auth/login/",
+            {"identifier": "memberhandle", "password": DEFAULT_PASSWORD},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data["user"]["username"], "memberhandle")
+
     def test_login_invalid_credentials_generic(self):
         make_member(email="nobody@example.com")
         response = self.client.post(

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="GROW UP image placeholder">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#303630" />
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#191D1A" />
+  <rect width="800" height="600" fill="url(#dots)" />
+  <g transform="translate(400 285)" stroke="#C6F36B" stroke-width="14" stroke-linecap="round" fill="none">
+    <line x1="-95" y1="0" x2="95" y2="0" />
+    <line x1="-125" y1="-45" x2="-125" y2="45" />
+    <line x1="-95" y1="-32" x2="-95" y2="32" />
+    <line x1="125" y1="-45" x2="125" y2="45" />
+    <line x1="95" y1="-32" x2="95" y2="32" />
+  </g>
+  <text x="400" y="430" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="10" fill="#F5F5F0">GROW UP</text>
+</svg>

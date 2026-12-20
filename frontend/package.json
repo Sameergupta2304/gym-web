@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "check:responsive": "node scripts/responsive-check.mjs",
     "lint": "eslint .",
     "typecheck": "tsc -b --noEmit"
   },
@@ -41,6 +42,7 @@
     "eslint-plugin-react-refresh": "^0.4.16",
     "globals": "^15.14.0",
     "jsdom": "^25.0.0",
+    "playwright": "^1.66.1",
     "tailwindcss": "^4.0.0",
     "typescript": "~5.7.0",
     "typescript-eslint": "^8.18.0",
