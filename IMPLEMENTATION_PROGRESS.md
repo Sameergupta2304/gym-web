@@ -97,5 +97,6 @@ No test result is fabricated. Warnings appear in the test log only for expected 
 - Configure WhatsApp Cloud API and approved templates; only then enable automated WhatsApp.
 - Wire Cloudinary storage for production media (documented snippet in DEPLOYMENT.md).
 - Optional hardening: HttpOnly refresh cookie, MFA for admins, Redis throttling.
+- `npm audit` flags GHSA-mrhx-c7xc-m3w5 in Zod 3 (memory exhaustion with oversized constrained collections). It is a breaking upgrade to Zod 4; current usage is limited to small form inputs, so schedule the upgrade rather than forcing it.
 - Camera-based QR scanner for the front desk (backend contract already supports it).
 - The gym's real content (plans, trainers, facilities, gallery, address, hours) must be entered by the administrator - intentionally not seeded.
