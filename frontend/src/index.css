@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #0b0d0c;
+  --color-ink-900: #111315;
+  --color-ink-800: #191d1a;
+  --color-ink-700: #222823;
+  --color-ink-600: #2b322c;
+  --color-lime-400: #c6f36b;
+  --color-lime-300: #d8f59a;
+  --color-lime-600: #9bc93f;
+  --color-bone: #f5f5f0;
+  --color-muted: #a0a59f;
+  --color-line: #303630;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 18px 50px -25px rgb(0 0 0 / 0.6);
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink-900 font-sans text-bone antialiased;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-lime-400);
+    color: var(--color-ink-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime-400);
+    outline-offset: 2px;
+  }
+
+  input, select, textarea {
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-lime-400;
+  }
+
+  .display-title {
+    @apply font-display font-extrabold uppercase leading-[0.92] tracking-[-0.03em];
+  }
+
+  .surface {
+    @apply rounded-2xl border border-line bg-ink-800;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-muted;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-line bg-ink-900 px-3.5 py-3 text-sm text-bone placeholder:text-muted/60 transition-colors focus:border-lime-400 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .field-error {
+    @apply mt-1 text-xs font-medium text-red-400;
+  }
+
+  .table-shell {
+    @apply w-full overflow-hidden rounded-2xl border border-line;
+  }
+
+  .data-table {
+    @apply w-full min-w-full border-collapse text-left text-sm;
+  }
+
+  .data-table thead {
+    @apply bg-ink-800 text-[11px] uppercase tracking-[0.12em] text-muted;
+  }
+
+  .data-table th {
+    @apply whitespace-nowrap px-4 py-3 font-semibold;
+  }
+
+  .data-table td {
+    @apply border-t border-line/70 px-4 py-3 align-middle;
+  }
+
+  .data-table tbody tr {
+    @apply transition-colors hover:bg-ink-800/60;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgb(198 243 107 / 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .lline {
+    background: linear-gradient(90deg, transparent, var(--color-line), transparent);
+  }
+}

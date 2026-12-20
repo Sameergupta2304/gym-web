@@ -1,0 +1,19 @@
+# GROW UP backend requirements (Python 3.14 tested)
+Django==6.1.4
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+django-cors-headers==4.9.0
+django-filter==26.2
+drf-spectacular==0.30.0
+python-dotenv==1.2.4
+dj-database-url==3.2.0
+Pillow==13.0.0
+razorpay==2.0.2
+requests==2.34.2
+
+# Production database driver (Render/PostgreSQL). Installed separately on the
+# server; local development works with the default SQLite database.
+psycopg[binary]>=3.2
+
+# Production WSGI server (Linux). Not used on Windows locally.
+gunicorn>=23.0
